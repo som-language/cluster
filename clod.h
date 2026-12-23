@@ -1,4 +1,4 @@
-/* What `packages/cluster` imports, `use clod`: meshoptimizer's cluster LOD hierarchy (`demo/clusterlod.h`), built in one call and
+/* What `cluster` imports, `use clod`: meshoptimizer's cluster LOD hierarchy (`demo/clusterlod.h`), built in one call and
  * handed back as flat arrays, since som can't take a struct by value in a callback. See `clod.cpp`. */
 #ifndef CLOD_H
 #define CLOD_H

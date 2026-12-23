@@ -1,4 +1,4 @@
-// `som test packages/cluster` runs these: the hierarchy of a sphere's triangles, and what is drawn of it from near and far.
+// `som test` runs these: the hierarchy of a sphere's triangles, and what is drawn of it from near and far.
 
 /// A sphere of radius 1 as `levels` times split octahedron: the triangles' corners, and the triangles, outward.
 fn sphere(levels: usize) -> (List<Vec3>, List<u32>) {
