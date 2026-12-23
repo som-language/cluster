@@ -1,0 +1,23 @@
+version 0.1.0
+source .build/imports/clod.som e28506d0be95b88c
+source cluster.som 07944cacfc4b4700
+source tests.som c2c119b8703bb698
+struct Sphere { centre: Vec3, radius: f32 }
+impl Copy for Sphere
+struct Cluster { group: usize, refined: usize?, bounds: Sphere, triangles: usize, .. }
+impl Copy for Cluster
+struct Group { depth: usize, bounds: Sphere, error: f32, first: usize, clusters: usize }
+impl Copy for Group
+struct Lod { levels: usize, clusters: usize, groups: usize, triangles: usize, .. }
+impl Lod {
+    fn build(positions: &List<Vector<3, f32>>, normals: &List<Vector<3, f32>>, uvs: &List<Vector<2, f32>>, indices: &List<u32>, max_triangles: u32) -> Lod
+    fn cluster(&self, i: usize) -> Cluster?
+    fn group(&self, i: usize) -> Group?
+    fn triangles(&self, i: usize) -> List<u32>
+    fn select(&self, eye: Vector<3, f32>, scale: f32, near: f32, tolerance: f32) -> List<usize>
+}
+impl Drop for Lod
+mod extern::clod
+struct ClodCluster { group: i32, refined: i32, x: f32, y: f32, z: f32, radius: f32, error: f32, first: u32, count: u32, vertices: u32 }
+struct ClodGroup { depth: i32, x: f32, y: f32, z: f32, radius: f32, error: f32, first: u32, count: u32 }
+struct ClodLod { clusters: *, cluster_count: u32, groups: *, group_count: u32, indices: *, index_count: u32, levels: i32 }
