@@ -125,8 +125,8 @@ impl Lod {
         Lod {
             handle: made as *ClodLod
             levels: lod.levels as usize
-            clusters: lod.cluster_count as usize
-            groups: lod.group_count as usize
+            clusters: lod.cluster_count
+            groups: lod.group_count
             triangles: indices.len / 3
         }
     }
@@ -140,8 +140,8 @@ impl Lod {
             group: c.group as usize
             refined: if c.refined >= 0 { c.refined as usize } else { none }
             bounds: Sphere { centre: vec3(c.x, c.y, c.z), radius: c.radius }
-            triangles: c.count as usize / 3
-            first: c.first as usize
+            triangles: c.count / 3
+            first: c.first
         }
     }
 
@@ -154,8 +154,8 @@ impl Lod {
             depth: g.depth as usize
             bounds: Sphere { centre: vec3(g.x, g.y, g.z), radius: g.radius }
             error: g.error
-            first: g.first as usize
-            clusters: g.count as usize
+            first: g.first
+            clusters: g.count
         }
     }
 
@@ -175,11 +175,11 @@ impl Lod {
         for i in 0..self.clusters {
             let c = .cluster(i) else continue
             let g = .group(c.group) else continue
-            if projected(g.error, g.bounds, eye, scale, near) <= tolerance { continue }
+            continue if projected(g.error, g.bounds, eye, scale, near) <= tolerance
             let finer = c.refined
             if finer {
                 let f = .group(finer) else continue
-                if projected(f.error, f.bounds, eye, scale, near) > tolerance { continue }
+                continue if projected(f.error, f.bounds, eye, scale, near) > tolerance
             }
             chosen.push(i)
         }
@@ -188,7 +188,5 @@ impl Lod {
 }
 
 impl Drop for Lod {
-    fn drop(&mut self) {
-        clod::clod_free(.handle.at_mut(0))
-    }
+    fn drop(&mut self) = clod::clod_free(.handle.at_mut(0))
 }
