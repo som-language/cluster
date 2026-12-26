@@ -121,7 +121,7 @@ impl Lod {
             max_triangles
             protect
         )
-        let lod = (made as *ClodLod).at(0)
+        let lod = (made as *ClodLod).at()
         Lod {
             handle: made as *ClodLod
             levels: lod.levels as usize
@@ -134,8 +134,9 @@ impl Lod {
     /// Cluster `i`.
     pub fn cluster(&self, i: usize) -> Cluster? {
         return none if i >= .clusters
-        let lod = .handle.at(0)
-        let c = (lod.clusters as *ClodCluster).at(i)
+        let lod = .handle.at()
+        let clusters = (lod.clusters as *ClodCluster).many(.clusters)
+        let c = clusters.at(i)
         Cluster {
             group: c.group as usize
             refined: if c.refined >= 0 { c.refined as usize } else { none }
@@ -148,8 +149,9 @@ impl Lod {
     /// Group `i`.
     pub fn group(&self, i: usize) -> Group? {
         return none if i >= .groups
-        let lod = .handle.at(0)
-        let g = (lod.groups as *ClodGroup).at(i)
+        let lod = .handle.at()
+        let groups = (lod.groups as *ClodGroup).many(.groups)
+        let g = groups.at(i)
         Group {
             depth: g.depth as usize
             bounds: Sphere { centre: vec3(g.x, g.y, g.z), radius: g.radius }
@@ -163,8 +165,9 @@ impl Lod {
     pub fn triangles(&self, i: usize) -> List<u32> {
         let mut out: List<u32> = List::empty()
         let c = .cluster(i) else return out
-        let lod = .handle.at(0)
-        for k in 0..c.triangles * 3 { out.push(*(lod.indices as *u32).at(c.first + k)) }
+        let lod = .handle.at()
+        let indices = (lod.indices as *u32).many(c.first + c.triangles * 3)
+        for i in c.first..indices.capacity { out.push(*indices.at(i)) }
         out
     }
 
@@ -188,5 +191,5 @@ impl Lod {
 }
 
 impl Drop for Lod {
-    fn drop(&mut self) = clod::clod_free(.handle.at_mut(0))
+    fn drop(&mut self) = clod::clod_free(.handle.at_mut())
 }
