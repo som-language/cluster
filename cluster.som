@@ -73,7 +73,7 @@ impl Lod {
         uvs: &List<Vec2>
         indices: &List<u32>
         max_triangles: u32
-    ) -> Lod {
+    ) -> Self {
         let n = positions.len
         let mut flat: List<f32> = List::with_capacity(n * 3)
         for p in positions {
@@ -113,16 +113,16 @@ impl Lod {
         let made = clod::clod_build(
             flat.as_slice() as *
             n as u32
-            if count > 0 { attributes.as_slice() as * } else { null() }
+            if count > 0 { attributes.as_slice() as * } else { mem::null() }
             count
-            if count > 0 { weights.as_slice() as * } else { null() }
+            if count > 0 { weights.as_slice() as * } else { mem::null() }
             indices.as_slice() as *
             indices.len as u32
             max_triangles
             protect
         )
         let lod = (made as *ClodLod).at()
-        Lod {
+        Self {
             handle: made as *ClodLod
             levels: lod.levels as usize
             clusters: lod.cluster_count
