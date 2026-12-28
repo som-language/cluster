@@ -79,7 +79,7 @@ fn a_sphere_has_levels_of_clusters_that_hold_its_triangles() {
     assert(lod.levels >= 5, "levels: {lod.levels}")
     let mut own = 0
     for i in 0..lod.clusters {
-        let c = lod.cluster(i) else @fail "no cluster"
+        let c = lod.cluster(i) else panic("no cluster")
         assert(c.triangles <= 128 && c.triangles >= 1, "cluster {i} has {c.triangles} triangles")
         if !c.refined { own += c.triangles }
     }
